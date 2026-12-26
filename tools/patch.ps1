@@ -102,7 +102,7 @@ public class KoIndex {
         return r;
     }
 }
-public class KoItem { public string name, key, delta, baseSha, newSha; public int state; }   // state 0 원본, 1 한글, 2 다름, 3 없음
+public class KoItem { public string name, key, delta, baseSha, newSha; public int state; public string[] alt; }   // alt: 다른 상점판의 {delta, baseSha, newSha}를 이어 붙인 것   // state 0 원본, 1 한글, 2 다름, 3 없음
 public static class KoM2 {
     public static int Done; public static Task Work; public static string Fail = "";
     static readonly object IO = new object(), ZIPL = new object();
@@ -124,7 +124,8 @@ public static class KoM2 {
         Run(() => { using (FileStream f = new FileStream(bin, FileMode.Open, FileAccess.Read, FileShare.ReadWrite, 1 << 16))
             Parallel.ForEach(it, Par, x => {
                 if (!ix.Has(x.name)) x.state = 3;
-                else { string h = ""; try { long[] a = ix.Get(x.name); h = Sha(KoMdf.Unpack(ReadAt(f, a[0], a[1]), x.key)); } catch (InvalidDataException) { } x.state = h == x.baseSha ? 0 : h == x.newSha ? 1 : 2; }
+                else { string h = ""; try { long[] a = ix.Get(x.name); h = Sha(KoMdf.Unpack(ReadAt(f, a[0], a[1]), x.key)); } catch (InvalidDataException) { } for (int i = 0; x.alt != null && i + 2 < x.alt.Length && h != x.baseSha && h != x.newSha; i += 3) if (h == x.alt[i + 1] || h == x.alt[i + 2]) { x.delta = x.alt[i]; x.baseSha = x.alt[i + 1]; x.newSha = x.alt[i + 2]; }
+                    x.state = h == x.baseSha ? 0 : h == x.newSha ? 1 : 2; }
                 Interlocked.Increment(ref Done);
             }); });
     }
@@ -206,7 +207,7 @@ try {
         elseif (-not $st.new_index_sha256 -and $len -ge $st.orig_len) { $state = 'half' }
         else { $state = 'changed' }
     }
-    $items = @(foreach ($f in $manifest.files) { $x = New-Object KoItem; $x.name = $f.name; $x.key = $f.key; $x.delta = $f.delta; $x.baseSha = $f.base_sha256; $x.newSha = $f.new_sha256; $x })
+    $items = @(foreach ($f in $manifest.files) { $x = New-Object KoItem; $x.name = $f.name; $x.key = $f.key; $x.delta = $f.delta; $x.baseSha = $f.base_sha256; $x.newSha = $f.new_sha256; if ($f.PSObject.Properties['alt']) { $x.alt = [string[]]@($f.alt | ForEach-Object { $_.delta; $_.base_sha256; $_.new_sha256 }) }; $x })
     $n = $items.Count
     $changedMsg = "설치한 뒤 게임 파일이 바뀌었습니다(게임 업데이트나 파일 복구). 아무것도 바꾸지 않았습니다. $($manifest.repair) 그런 다음 게임 폴더의 _ko_patch_backup 폴더를 지우고 다시 설치하세요."
 

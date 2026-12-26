@@ -6,11 +6,11 @@ Castlevania Anniversary Collection(악마성 드라큘라 애니버서리 컬렉
 
 **수록작:** 악마성 드라큘라(FC), 악마성 드라큘라 II(NES), 악마성전설(FC), 악마성 드라큘라(SFC), 드라큘라 전설(GB), 드라큘라 전설 II(GB), 뱀파이어 킬러(MD), 악마성 스페셜 나는 드라큘라 군(FC)
 
-**대상:** 에픽게임즈 스토어판으로 만들고 확인했습니다. Steam 등 다른 상점의 PC판도 게임 폴더를 직접 지정해 설치할 수 있습니다. 설치기가 바꿀 파일 106개의 내용을 먼저 대조하고, 하나라도 다르면 아무것도 바꾸지 않고 멈춥니다. 다른 상점판에서는 아직 시험하지 못했습니다.
+**대상:** 에픽게임즈 스토어판과 Steam판을 지원합니다. 설치기가 어느 판인지 스스로 가려 맞는 한글 파일을 넣습니다. 그 밖의 PC판은 게임 폴더를 직접 지정해 볼 수 있지만 시험하지 못했습니다. 바꿀 파일 106개의 내용을 먼저 대조하고, 하나라도 다르면 아무것도 바꾸지 않고 멈춥니다.
 
 ## 받기
 
-[Castlevania-Anniversary-Collection-Korean-Patch-v1.00.zip](https://github.com/m4k2g1p9-coder/castlevania-anniversary-collection-korean-patch/releases/download/v1.00/Castlevania-Anniversary-Collection-Korean-Patch-v1.00.zip) (50.0MB) · [Releases](https://github.com/m4k2g1p9-coder/castlevania-anniversary-collection-korean-patch/releases)
+[Castlevania-Anniversary-Collection-Korean-Patch-v1.10.zip](https://github.com/m4k2g1p9-coder/castlevania-anniversary-collection-korean-patch/releases/download/v1.10/Castlevania-Anniversary-Collection-Korean-Patch-v1.10.zip) (99.7MB) · [Releases](https://github.com/m4k2g1p9-coder/castlevania-anniversary-collection-korean-patch/releases)
 
 ## 설치
 
